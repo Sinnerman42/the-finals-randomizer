@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FINALS RNG">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>FINALS RNG</title>
+<style>
+:root{color-scheme:dark;--bg:#101113;--panel:#1a1c20;--panel2:#22252a;--muted:#9da3ad;--orange:#ff5a24;--line:#343840;--white:#f5f5f5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#34302c 0,#151619 40%,var(--bg) 75%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:650px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 17px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-weight:1000;letter-spacing:.09em;font-size:21px}.brand span{color:var(--orange)}.season{font-size:10px;color:#ffb398;border:1px solid #75402e;border-radius:30px;padding:6px 9px;letter-spacing:.1em}
+.kicker{font-size:10px;color:var(--orange);font-weight:900;letter-spacing:.2em;margin-bottom:7px}h1{font-size:clamp(30px,8vw,46px);line-height:.95;margin:0 0 9px;font-weight:1000;letter-spacing:-.05em} .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+.panel{background:linear-gradient(145deg,#202227,#17191d);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 12px 35px #0004}
+.label{font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:900;margin-bottom:11px}
+.classes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.class-btn{background:#272a30;border:1px solid #3b3f47;border-radius:12px;color:#ddd;padding:12px 5px;font-weight:900;font-size:12px;cursor:pointer}.class-btn.active{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 5px 18px #ff5a2440}
+button{font:inherit}.roll{width:100%;border:0;border-radius:14px;padding:17px;background:linear-gradient(100deg,#ff6a2e,#e9431b);color:white;font-size:15px;font-weight:1000;letter-spacing:.1em;cursor:pointer;box-shadow:0 8px 22px #ff572c33;margin:8px 0 3px}.roll:active,.class-btn:active,.small-btn:active{transform:scale(.98)}
+.result{display:none}.result.show{display:block;animation:pop .25s ease}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.result-head h2{font-size:19px;margin:0;font-weight:1000;letter-spacing:.04em}.pill{background:#3a241d;color:#ffad8e;border:1px solid #70402e;padding:6px 9px;border-radius:30px;font-size:10px;font-weight:900;letter-spacing:.1em}
+.slot{padding:14px 0;border-top:1px solid var(--line)}.slot:first-of-type{border-top:0}.slot-label{font-size:9px;color:var(--muted);font-weight:900;letter-spacing:.18em;margin-bottom:5px}.slot-value{font-size:20px;font-weight:850;line-height:1.15}.gadgets{display:grid;gap:8px}.gadget{display:flex;align-items:center;gap:10px;background:#25282e;border:1px solid #363a42;border-radius:11px;padding:10px}.num{width:25px;height:25px;display:grid;place-items:center;border-radius:7px;background:#3b2a24;color:#ff986f;font-weight:1000;font-size:12px}.gadget strong{font-size:14px}
+.actions{display:flex;gap:8px;margin-top:14px}.small-btn{flex:1;background:#2b2e34;border:1px solid #42464f;color:white;border-radius:10px;padding:12px;font-size:12px;font-weight:850;cursor:pointer}
+.tabs{display:flex;gap:8px;margin-top:20px}.tab{flex:1;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:11px;font-size:12px;font-weight:850}.tab.active{background:#292c31;color:#fff;border-color:#666}
+.saved-list{display:grid;gap:8px}.saved-item{background:#24272d;border:1px solid #393d45;border-radius:11px;padding:11px}.saved-item strong{display:block;font-size:13px}.saved-item small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
+.empty{color:var(--muted);font-size:12px;text-align:center;padding:18px 5px}.footer{font-size:10px;color:#777e89;text-align:center;line-height:1.5;margin-top:20px}.footer a{color:#b6bac2}
+.toggleline{display:flex;align-items:center;justify-content:space-between;color:#ddd;font-size:12px;margin-top:12px}.toggleline input{accent-color:var(--orange);width:18px;height:18px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">FINALS<span> RNG</span></div><div class="season">SEASON 12 DATA</div></header>
+<div class="kicker">THE ARENA DECIDES</div>
+<h1>ROLL YOUR<br>LOADOUT.</h1>
+<div class="sub">Pick a class. Hit roll. Make it work.</div>
+<section class="panel">
+  <div class="label">SELECT YOUR CONTESTANT</div>
+  <div class="classes" id="classes">
+    <button class="class-btn active" data-class="Light">LIGHT</button>
+    <button class="class-btn" data-class="Medium">MEDIUM</button>
+    <button class="class-btn" data-class="Heavy">HEAVY</button>
+    <button class="class-btn" data-class="Random">RANDOM</button>
+  </div>
+  <label class="toggleline"><span>Challenge mode · no rerolls after first roll</span><input id="challenge" type="checkbox"></label>
+</section>
+<button class="roll" id="roll">⚄ &nbsp; GENERATE LOADOUT</button>
+<section class="panel result" id="result" aria-live="polite">
+  <div class="result-head"><h2>YOUR LOADOUT</h2><span class="pill" id="classPill">HEAVY</span></div>
+  <div class="slot"><div class="slot-label">SPECIALIZATION</div><div class="slot-value" id="spec">—</div></div>
+  <div class="slot"><div class="slot-label">WEAPON</div><div class="slot-value" id="weapon">—</div></div>
+  <div class="slot"><div class="slot-label">GADGETS · 3 SLOTS</div><div class="gadgets" id="gadgets"></div></div>
+  <div class="actions"><button class="small-btn" id="save">☆ SAVE BUILD</button><button class="small-btn" id="copy">COPY BUILD</button></div>
+  <button class="roll" id="reroll">↻ &nbsp; REROLL</button>
+</section>
+<div class="tabs"><button class="tab active" data-tab="generator">GENERATOR</button><button class="tab" data-tab="saved">SAVED BUILDS <span id="savedCount">0</span></button></div>
+<section class="panel hidden" id="savedPanel"><div class="label">YOUR SAVED LOADOUTS</div><div class="saved-list" id="savedList"><div class="empty">No saved builds yet. Roll one and save it.</div></div></section>
+<div class="footer">Fan-made randomizer. THE FINALS is a trademark of Embark Studios.<br>Equipment lists reflect Season 12 references and may change with patches.</div>
+</main>
+<script>
+const DATA={
+Light:{
+specs:["Cloaking Device","Evasive Dash","Grappling Hook","True Sight"],
+weapons:["93R","ARN-220","Dagger","LH1","M11","M26 Matter","Recurve Bow","SH1900","SR-84","Sword","Throwing Knives","V9S","XP-54"],
+gadgets:["Breach Charge","Gateway","Glitch Grenade","Gravity Vortex","H+ Infuser","Mimic Device","Nullifier","Thermal Bore","Thermal Vision","Tracking Dart","Translocator","Vanishing Bomb","Flashbang","Frag Grenade","Gas Grenade","Goo Grenade","Pyro Grenade","Smoke Grenade","Sonar Grenade"]
+},
+Medium:{
+specs:["Dematerializer","Guardian Turret","Healing Beam","Shockwave"],
+weapons:["AKM","CB-01 Repeater","Cerberus 12GA","Chimera-XB","CL-40","Dual Blades","FAMAS","FCAR","Model 1887","P90","Pike-556","R.357","Riot Shield"],
+gadgets:["APS Turret","Breach Drill","Data Reshaper","Defibrillator","Gas Mine","Glitch Trap","Hover Pad","Jump Pad","Zipline","Flashbang","Frag Grenade","Gas Grenade","Goo Grenade","Pyro Grenade","Smoke Grenade","Sonar Grenade","Explosive Mine","Proximity Sensor"]
+},
+Heavy:{
+specs:["Charge N’ Slam","Goo Gun","Mesh Shield","Winch Claw"],
+weapons:[".50 Akimbo","BFR Titan","Flamethrower","KS-23","Lewis Gun","M60","M134 Minigun","MGL32","SA1216","ShAK-50","Sledgehammer","Spear"],
+gadgets:["Anti-Gravity Cube","Barricade","C4","Dome Shield","Healing Emitter","Lockbolt","Pyro Mine","RPG-7","Flashbang","Frag Grenade","Gas Grenade","Goo Grenade","Pyro Grenade","Smoke Grenade","Explosive Mine","Proximity Sensor"]
+}};
+let selected="Light", current=null, locked=false;
+const $=id=>document.getElementById(id);
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function chooseClass(){return selected==="Random"?pick(["Light","Medium","Heavy"]):selected}
+function generate(){
+ if(locked)return;
+ const cls=chooseClass(),d=DATA[cls],pool=[...d.gadgets],gadgets=[];
+ while(gadgets.length<3&&pool.length){const i=Math.floor(Math.random()*pool.length);gadgets.push(pool.splice(i,1)[0])}
+ current={cls,spec:pick(d.specs),weapon:pick(d.weapons),gadgets};
+ $("classPill").textContent=cls.toUpperCase();$("spec").textContent=current.spec;$("weapon").textContent=current.weapon;
+ $("gadgets").innerHTML=gadgets.map((g,i)=>`<div class="gadget"><span class="num">${i+1}</span><strong>${g}</strong></div>`).join("");
+ $("result").classList.add("show");$("roll").classList.add("hidden");$("reroll").classList.remove("hidden");
+ if($("challenge").checked){locked=true;$("reroll").classList.add("hidden");$("roll").classList.add("hidden")}
+}
+function renderSaved(){
+ const builds=JSON.parse(localStorage.getItem("finalsRngSaved")||"[]");
+ $("savedCount").textContent=builds.length;
+ $("savedList").innerHTML=builds.length?builds.map((b,i)=>`<div class="saved-item"><strong>${b.cls} · ${b.weapon}</strong><small>${b.spec} · ${b.gadgets.join(" / ")}</small><div class="actions"><button class="small-btn" data-load="${i}">LOAD</button><button class="small-btn" data-delete="${i}">DELETE</button></div></div>`).join(""):'<div class="empty">No saved builds yet. Roll one and save it.</div>';
+}
+function showBuild(b){current=b;$("classPill").textContent=b.cls.toUpperCase();$("spec").textContent=b.spec;$("weapon").textContent=b.weapon;$("gadgets").innerHTML=b.gadgets.map((g,i)=>`<div class="gadget"><span class="num">${i+1}</span><strong>${g}</strong></div>`).join("");$("result").classList.add("show");$("roll").classList.add("hidden");$("reroll").classList.remove("hidden");locked=false}
+document.querySelectorAll(".class-btn").forEach(btn=>btn.addEventListener("click",()=>{selected=btn.dataset.class;document.querySelectorAll(".class-btn").forEach(b=>b.classList.toggle("active",b===btn));locked=false;current=null;$("result").classList.remove("show");$("roll").classList.remove("hidden")}));
+$("roll").addEventListener("click",generate);$("reroll").addEventListener("click",generate);
+$("challenge").addEventListener("change",()=>{locked=false;if(current){$("reroll").classList.toggle("hidden",$("challenge").checked);$("roll").classList.toggle("hidden",$("challenge").checked)}});
+$("save").addEventListener("click",()=>{if(!current)return;const a=JSON.parse(localStorage.getItem("finalsRngSaved")||"[]");a.unshift({...current});localStorage.setItem("finalsRngSaved",JSON.stringify(a.slice(0,30)));renderSaved();$("save").textContent="✓ SAVED";setTimeout(()=>$("save").textContent="☆ SAVE BUILD",1200)});
+$("copy").addEventListener("click",async()=>{if(!current)return;const t=`THE FINALS ${current.cls}\nSpecialization: ${current.spec}\nWeapon: ${current.weapon}\nGadgets: ${current.gadgets.join(", ")}`;try{await navigator.clipboard.writeText(t);$("copy").textContent="COPIED ✓";setTimeout(()=>$("copy").textContent="COPY BUILD",1200)}catch(e){alert(t)}});
+$("savedList").addEventListener("click",e=>{const i=e.target.dataset.load,d=e.target.dataset.delete,a=JSON.parse(localStorage.getItem("finalsRngSaved")||"[]");if(i!==undefined){showBuild(a[+i]);document.querySelector('[data-tab="generator"]').click()}if(d!==undefined){a.splice(+d,1);localStorage.setItem("finalsRngSaved",JSON.stringify(a));renderSaved()}});
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));$("savedPanel").classList.toggle("hidden",t.dataset.tab!=="saved");if(t.dataset.tab==="saved")renderSaved()}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+renderSaved();
+</script>
+</body></html>

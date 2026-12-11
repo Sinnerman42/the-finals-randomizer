@@ -1,0 +1,16 @@
+{
+  "name": "FINALS RNG \u2014 THE FINALS Loadout Randomizer",
+  "short_name": "FINALS RNG",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101113",
+  "theme_color": "#111214",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
